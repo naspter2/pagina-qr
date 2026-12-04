@@ -1,0 +1,31 @@
+<!doctype html><html lang="es"><head><title>SABILAN VIVE SALUDABLE</title><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><style>:root{--bg:#eaf4e4;--card:#fff;--g:#6fa876;--gd:#3f7a4c;--tx:#25402b;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#1c2a1f;--card:#26382a;--g:#7fb887;--gd:#a8d8ae;--tx:#e3f1e5}}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--tx);font-family:system-ui,sans-serif;min-height:100vh;display:flex;justify-content:center;padding:20px}main{width:100%;max-width:420px;text-align:center}h1{color:var(--gd);font-size:1.5rem;margin:8px 0 18px}.card{background:var(--card);border-radius:20px;padding:20px;box-shadow:0 4px 14px #3f7a4c22}button{background:var(--g);color:#fff;border:0;border-radius:14px;padding:14px 20px;font-size:1.05rem;font-weight:600;width:100%;margin-top:12px}input{width:100%;font-size:2rem;letter-spacing:.4em;text-align:center;padding:12px;border:2px solid var(--g);border-radius:14px;background:transparent;color:var(--tx);text-transform:uppercase}.msg{min-height:1.4em;margin-top:10px;font-weight:600}.big{font-size:3rem;letter-spacing:.3em;font-weight:800;color:var(--gd);margin:10px 0}</style></head><body><main>
+<div style="font-size:3rem">🌿</div><h1>SABILAN VIVE SALUDABLE</h1>
+<div class="card" id="a"><p>Ingresa tu código de 4 caracteres</p><input id="c" maxlength="4" autocomplete="off"><button id="go">Entrar</button><div class="msg" id="m"></div></div>
+<div class="card" id="b" hidden><p id="t">Raspa y gana</p><div style="position:relative;width:260px;height:160px;margin:auto;border-radius:16px;overflow:hidden"><div id="p" style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:12px;font-size:1.4rem;font-weight:800;color:#3f7a4c;background:#dff0d8"></div><canvas id="cv" width="260" height="160" style="position:absolute;inset:0;touch-action:none"></canvas></div><div class="msg" id="r"></div></div>
+</main><script>
+const API="https://script.google.com/macros/s/AKfycbzfh-i8-3MK6w981vzQIBTCD5ZaGxBCbyg-IQBht9cjKKH3gCdU233q6pwQ00mpZRXJlA/exec";
+const PRIZE="🥤 ¡Ganaste un jugo de sábila!";
+const $=i=>document.getElementById(i);
+function st(k,v){try{if(v===undefined)return localStorage.getItem(k);if(v===null)localStorage.removeItem(k);else localStorage.setItem(k,v)}catch(e){return null}}
+async function call(o){const r=await fetch(API,{method:"POST",body:JSON.stringify(o)});return r.json()}
+$("go").onclick=async()=>{const c=$("c").value.trim().toUpperCase(),m=$("m");
+if(c.length<4){m.textContent="Escribe los 4 caracteres";return}
+let p=null;try{p=JSON.parse(st("sab_pend")||"null")}catch(e){}
+if(p&&p.c===c){start(p.g);return}
+m.textContent="Verificando…";$("go").disabled=true;
+try{const r=await call({a:"validar",c});
+if(r.r==="ok"){st("sab_pend",JSON.stringify({c,g:r.gana}));start(r.gana)}
+else m.textContent=r.r==="usado"?"⚠️ Este código ya fue usado":"❌ Código inválido"}
+catch(e){m.textContent=API.indexOf("script.google.com")<0?"Falta pegar la URL del script en el archivo":"No se pudo conectar: "+e.message}
+$("go").disabled=false};
+function start(w){$("a").hidden=true;$("b").hidden=false;$("p").textContent=w?PRIZE:"🍀 ¡Sigue participando!";
+const cv=$("cv"),x=cv.getContext("2d");x.fillStyle="#8fbf95";x.fillRect(0,0,260,160);x.fillStyle="#fff";x.font="bold 18px sans-serif";x.textAlign="center";x.fillText("🌿 RASPA AQUÍ 🌿",130,86);
+x.globalCompositeOperation="destination-out";let d=false,done=false;
+function pos(e){const b=cv.getBoundingClientRect(),p=e.touches?e.touches[0]:e;return[(p.clientX-b.left)*260/b.width,(p.clientY-b.top)*160/b.height]}
+function sc(e){if(!d||done)return;e.preventDefault();const[a,b]=pos(e);x.beginPath();x.arc(a,b,18,0,7);x.fill()}
+function chk(){const D=x.getImageData(0,0,260,160).data;let n=0;for(let i=3;i<D.length;i+=4)if(!D[i])n++;
+if(n/(260*160)>.5){done=true;cv.style.display="none";st("sab_pend",null);$("r").textContent="Código usado ✅ ¡Gracias por participar!"}}
+["mousedown","touchstart"].forEach(v=>cv.addEventListener(v,e=>{d=true;sc(e)},{passive:false}));
+["mousemove","touchmove"].forEach(v=>cv.addEventListener(v,sc,{passive:false}));
+["mouseup","touchend","mouseleave"].forEach(v=>cv.addEventListener(v,()=>{d=false;chk()}))}
+</script></body></html>
