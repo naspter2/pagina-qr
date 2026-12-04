@@ -1,0 +1,16 @@
+plugins {
+    id 'com.android.application'
+}
+
+android {
+    namespace 'com.naspter2.paginaqr'
+    compileSdk 36
+
+    defaultConfig {
+        applicationId 'com.naspter2.paginaqr'
+        minSdk 29
+        targetSdk 35
+        versionCode 1
+        versionName '1.0'
+    }
+}
